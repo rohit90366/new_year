@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sanjana — Happy New Year 2027 ❤️</title>
+<style>
+:root {
+  --gold: #ffdc91;
+  --cream: #fff2d5;
+  --ink: #101b50;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; overflow-x: hidden; color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(ellipse at 50% 65%, #7772ee 0%, #3548b5 35%, #10245f 72%, #071334 100%);
+}
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events:none; }
+#fireworks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
+.glow {
+  position: fixed; width: 340px; height: 340px; border-radius: 50%;
+  background: #9c85ff; filter: blur(105px); opacity: .22; z-index: 0;
+  left: 50%; top: 58%; transform: translate(-50%,-50%); pointer-events:none;
+}
+main {
+  position: relative; z-index: 1; width: min(760px, 94vw); min-height: 100vh;
+  margin: auto; padding: 30px 14px 50px; display:flex; flex-direction:column;
+  justify-content:center; align-items:center; text-align:center;
+}
+.page { display:none; width:100%; min-height: min(780px, 90vh); flex-direction:column; align-items:center; justify-content:center; animation: pageIn .65s ease both; }
+.page.active { display:flex; }
+@keyframes pageIn { from {opacity:0; transform:translateY(16px)} to {opacity:1; transform:translateY(0)} }
+.eyebrow { color:var(--gold); letter-spacing:4px; font:11px Arial,sans-serif; text-transform:uppercase; }
+h1 { font-size:clamp(39px,8vw,72px); line-height:1.05; margin:17px 0 12px; text-shadow:0 0 25px #b9b2ff; }
+h2 { color:var(--gold); font-size:clamp(25px,5vw,34px); margin:10px 0 18px; }
+.year { color:var(--gold); }
+.subtitle { font:15px/1.8 Arial,sans-serif; color:#e4e8ff; max-width:510px; }
+.name { color:#ffe3a6; font-style:italic; text-shadow:0 0 18px rgba(255,220,145,.35); }
+.heart { font-size:42px; margin:16px 0 2px; animation: heartbeat 1.5s infinite; }
+@keyframes heartbeat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.18)} 30%{transform:scale(1)} 45%{transform:scale(1.12)} }
+.card {
+  width:min(590px,100%); text-align:left; margin:20px 0; padding:26px 28px;
+  border:1px solid rgba(255,255,255,.22); border-radius:20px;
+  background:rgba(12,23,74,.38); box-shadow:0 14px 55px rgba(0,0,0,.2);
+  backdrop-filter:blur(9px);
+}
+.card p { font:15px/1.85 Arial,sans-serif; color:#f4f4ff; margin:9px 0; }
+.card .signature { text-align:right; color:var(--gold); font:italic 23px Georgia,serif; margin-top:20px; }
+.small-note { color:#ffdf9b!important; font-size:13px!important; }
+.nav { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+button {
+  border:0; border-radius:40px; padding:14px 25px; min-width:145px;
+  color:#62400f; background:linear-gradient(110deg,#ffe8a5,#ffbd4e,#fff0bd);
+  box-shadow:0 0 20px rgba(255,194,83,.4), inset 0 1px 2px #fff;
+  font:14px Arial,sans-serif; cursor:pointer; transition:transform .2s,box-shadow .2s;
+}
+button:hover { transform:translateY(-3px); box-shadow:0 0 30px rgba(255,204,100,.7); }
+button.secondary { color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.28); box-shadow:none; }
+button:focus-visible { outline:2px solid white; outline-offset:4px; }
+.wish-grid { width:min(590px,100%); display:grid; gap:13px; margin:10px 0 16px; }
+.wish {
+  text-align:left; padding:17px 19px; border-radius:15px;
+  background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.18);
+  font:14px/1.7 Arial,sans-serif;
+}
+.wish strong { color:var(--gold); display:block; margin-bottom:5px; font-size:15px; }
+.promise-list { width:min(590px,100%); text-align:left; padding:0; list-style:none; }
+.promise-list li {
+  margin:10px 0; padding:13px 16px; border-radius:12px;
+  background:rgba(255,255,255,.09); font:14px/1.6 Arial,sans-serif;
+}
+.promise-list li::before { content:"✦ "; color:var(--gold); }
+.footer { margin-top:24px; color:#cbd2ff; font:10px Arial,sans-serif; letter-spacing:2px; }
+.page-count { color:#d9ddff; font:11px Arial,sans-serif; letter-spacing:2px; margin-top:22px; }
+.floating-heart { position:fixed; z-index:2; pointer-events:none; animation:floatUp 5s linear forwards; }
+@keyframes floatUp { from{transform:translateY(0) scale(.8);opacity:0} 12%{opacity:.8} to{transform:translateY(-110vh) scale(1.3);opacity:0} }
+@media(max-width:480px) {
+  main { padding-top:20px; }
+  .page { min-height:88vh; }
+  .card { padding:21px 19px; }
+  .card p { font-size:14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; }
+}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="fireworks"></canvas><div class="glow"></div>
+
+<main>
+  <!-- PAGE 1: Welcome -->
+  <section class="page active" id="page1">
+    <div class="eyebrow">A little surprise, made just for you</div>
+    <div class="heart">💖</div>
+    <h1>Happy New Year<br><span class="year">2027 ✨</span></h1>
+    <p class="subtitle">To the one who makes ordinary days feel special...</p>
+    <h2 class="name">Sanjana</h2>
+    <p class="subtitle">I made these little pages to remind you how much you mean to me.</p>
+    <div class="nav"><button onclick="showPage(2)">Open your surprise 💌</button></div>
+    <div class="page-count">01 / 03</div>
+  </section>
+
+  <!-- PAGE 2: Personal letter -->
+  <section class="page" id="page2">
+    <div class="eyebrow">A message from my heart</div>
+    <h2>Dear <span class="name">Sanjana</span> ❤️</h2>
+    <div class="card">
+      <p>Cutiee, as 2026 comes to an end, I just want to say thank you for being such a beautiful part of my life.</p>
+      <p>Your smile can make my day better, your words can calm my mind, and even the smallest moments with you become memories I want to keep forever.</p>
+      <p>I may not always find the perfect words, but please know this: you are special to me, and I am grateful for every laugh, every conversation, and every moment we share.</p>
+      <p>In this new year, I don't wish for a perfect story. I wish for a real one—with patience, trust, understanding, silly talks, little surprises, and lots of love.</p>
+      <p class="signature">Always yours,<br>Your person ❤️</p>
+    </div>
+    <div class="nav">
+      <button class="secondary" onclick="showPage(1)">← Previous</button>
+      <button onclick="showPage(3)">Turn the page ✨</button>
+    </div>
+    <div class="page-count">02 / 03</div>
+  </section>
+
+  <!-- PAGE 3: Wishes and promises -->
+  <section class="page" id="page3">
+    <div class="eyebrow">Our Chapter</div>
+    <h2>Three wishes for you, Sanjana 🌙</h2>
+    <div class="wish-grid">
+      <div class="wish"><strong>01 · Happiness in every little thing</strong>May your days be filled with genuine smiles, peaceful moments, exciting opportunities, and reasons to feel proud of yourself.</div>
+      <div class="wish"><strong>02 · Dreams that come true</strong>May you achieve the goals you work so hard for. I hope 2027 brings you confidence, success, good health, and beautiful surprises.</div>
+      <div class="wish"><strong>03 · More memories together</strong>More laughter, late conversations, spontaneous plans, silly jokes, and moments that become our favourite memories.</div>
+    </div>
+    <div class="card">
+      <h2 style="text-align:center;font-size:24px">My little promises 🤍</h2>
+      <ul class="promise-list">
+        <li>To listen to you and try to understand you.</li>
+        <li>To celebrate your wins and support you through hard days.</li>
+        <li>To keep choosing honesty, patience, respect, and love.</li>
+      </ul>
+      <p class="signature">Here's to us and to 2027! 🥂</p>
+    </div>
+    <div class="nav">
+      <button class="secondary" onclick="showPage(2)">← Previous</button>
+      <button id="surpriseButton" onclick="celebrate()">One last surprise 🎉</button>
+    </div>
+    <p id="finalMessage" class="subtitle" aria-live="polite"></p>
+    <div class="page-count">03 / 03</div>
+  </section>
+  <div class="footer">MADE WITH LOVE FOR MY BABY · 2027</div>
+</main>
+
+<script>
+// Twinkling star background
+const canvas = document.getElementById("sky");
+const ctx = canvas.getContext("2d");
+let stars = [];
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+  canvas.style.width = window.innerWidth + "px";
+  canvas.style.height = window.innerHeight + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  stars = Array.from({length: Math.floor(window.innerWidth / 4)}, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 1.5 + .25,
+    a: Math.random() * .7 + .2,
+    speed: Math.random() * .012 + .003
+  }));
+}
+function draw() {
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  const t = Date.now() / 1000;
+  for (const s of stars) {
+    const alpha = s.a * (.65 + .35 * Math.sin(t * s.speed * 90));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+    ctx.fill();
+    if (s.r > 1.25) {
+      ctx.strokeStyle = `rgba(255,255,255,${alpha * .45})`;
+      ctx.beginPath();
+      ctx.moveTo(s.x - 4, s.y); ctx.lineTo(s.x + 4, s.y);
+      ctx.moveTo(s.x, s.y - 4); ctx.lineTo(s.x, s.y + 4);
+      ctx.stroke();
+    }
+  }
+  requestAnimationFrame(draw);
+}
+window.addEventListener("resize", resize);
+resize();
+draw();
+
+// Switch between the three pages
+function showPage(number) {
+  document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+  document.getElementById("page" + number).classList.add("active");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+// Fireworks celebration when Sanjana clicks the final button
+const fireworksCanvas = document.getElementById("fireworks");
+const fw = fireworksCanvas.getContext("2d");
+let particles = [];
+let rockets = [];
+let fireworksRunning = false;
+let fireworksStopTimer;
+
+function sizeFireworksCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  fireworksCanvas.width = window.innerWidth * dpr;
+  fireworksCanvas.height = window.innerHeight * dpr;
+  fireworksCanvas.style.width = window.innerWidth + "px";
+  fireworksCanvas.style.height = window.innerHeight + "px";
+  fw.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", sizeFireworksCanvas);
+sizeFireworksCanvas();
+
+const fireworkColors = ["#ffe08a", "#ff6b9d", "#8ee7ff", "#ffffff", "#c5a3ff", "#ffad55"];
+
+function launchFirework(x, targetY) {
+  rockets.push({
+    x,
+    y: window.innerHeight + 8,
+    targetY,
+    vx: (Math.random() - 0.5) * 1.4,
+    vy: - (7 + Math.random() * 2),
+    color: fireworkColors[Math.floor(Math.random() * fireworkColors.length)]
+  });
+}
+
+function explode(x, y, color) {
+  const count = 75 + Math.floor(Math.random() * 45);
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 1.2 + Math.random() * 5.2;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      gravity: 0.035 + Math.random() * 0.035,
+      alpha: 1,
+      decay: 0.009 + Math.random() * 0.009,
+      radius: 1.3 + Math.random() * 2.2,
+      color: Math.random() < 0.2
+        ? fireworkColors[Math.floor(Math.random() * fireworkColors.length)]
+        : color
+    });
+  }
+}
+
+function animateFireworks() {
+  if (!fireworksRunning) return;
+
+  fw.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  // Move rockets upward and burst when they reach their destination.
+  rockets.forEach((rocket, index) => {
+    rocket.x += rocket.vx;
+    rocket.y += rocket.vy;
+    rocket.vy += 0.045;
+
+    fw.beginPath();
+    fw.arc(rocket.x, rocket.y, 2.2, 0, Math.PI * 2);
+    fw.fillStyle = rocket.color;
+    fw.shadowBlur = 12;
+    fw.shadowColor = rocket.color;
+    fw.fill();
+    fw.shadowBlur = 0;
+
+    if (rocket.y <= rocket.targetY || rocket.vy >= -1) {
+      explode(rocket.x, rocket.y, rocket.color);
+      rockets.splice(index, 1);
+    }
+  });
+
+  // Draw the expanding sparks.
+  particles.forEach((particle, index) => {
+    particle.x += particle.vx;
+    particle.y += particle.vy;
+    particle.vy += particle.gravity;
+    particle.vx *= 0.988;
+    particle.vy *= 0.988;
+    particle.alpha -= particle.decay;
+
+    if (particle.alpha <= 0) {
+      particles.splice(index, 1);
+      return;
+    }
+
+    fw.globalAlpha = Math.max(0, particle.alpha);
+    fw.beginPath();
+    fw.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+    fw.fillStyle = particle.color;
+    fw.shadowBlur = 10;
+    fw.shadowColor = particle.color;
+    fw.fill();
+    fw.shadowBlur = 0;
+  });
+
+  fw.globalAlpha = 1;
+
+  if (fireworksRunning || particles.length || rockets.length) {
+    requestAnimationFrame(animateFireworks);
+  }
+}
+
+function celebrate() {
+  const message = document.getElementById("finalMessage");
+  message.textContent =
+    "🎆 HAPPY NEW YEAR, BABY! 🎆 May 2027 bring you endless happiness, beautiful memories and all the love you deserve. I love you! ❤️";
+
+  // Start a fresh fireworks show.
+  fireworksRunning = true;
+  particles = [];
+  rockets = [];
+  clearTimeout(fireworksStopTimer);
+  fw.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  for (let i = 0; i < 12; i++) {
+    setTimeout(() => {
+      launchFirework(
+        window.innerWidth * (0.12 + Math.random() * 0.76),
+        window.innerHeight * (0.12 + Math.random() * 0.48)
+      );
+    }, i * 420);
+  }
+
+  // Extra bursts in pairs for a grand finale.
+  for (let i = 0; i < 4; i++) {
+    setTimeout(() => {
+      launchFirework(window.innerWidth * 0.28, window.innerHeight * 0.25);
+      launchFirework(window.innerWidth * 0.72, window.innerHeight * 0.30);
+    }, 1800 + i * 650);
+  }
+
+  animateFireworks();
+  fireworksStopTimer = setTimeout(() => {
+    fireworksRunning = false;
+  }, 7200);
+
+  // Floating hearts rise along with the fireworks.
+  for (let i = 0; i < 28; i++) {
+    setTimeout(() => {
+      const heart = document.createElement("span");
+      heart.className = "floating-heart";
+      heart.textContent = ["💖", "💕", "✨", "❤️", "🌟"][Math.floor(Math.random() * 5)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.bottom = "-30px";
+      heart.style.fontSize = (18 + Math.random() * 22) + "px";
+      heart.style.animationDuration = (3.5 + Math.random() * 2) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, i * 90);
+  }
+}
+</script>
+</body>
+</html>
